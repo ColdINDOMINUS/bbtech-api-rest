@@ -1,0 +1,97 @@
+{
+  "info": {
+    "name": "BBTECH - API REST CRUD",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Healthcheck",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/"
+      }
+    },
+    {
+      "name": "READ - Listar productos",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/productos"
+      }
+    },
+    {
+      "name": "READ - Producto por ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/productos/1"
+      }
+    },
+    {
+      "name": "CREATE - Nuevo producto",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"sku\": \"ABB-REF-010\",\n  \"nombre\": \"Refresco Cola 600ml (Caja 24 pzas)\",\n  \"categoria\": \"Bebidas\",\n  \"presentacion\": \"Caja\",\n  \"precioMayoreo\": 288.0,\n  \"stock\": 120\n}"
+        },
+        "url": "{{baseUrl}}/api/productos"
+      }
+    },
+    {
+      "name": "UPDATE - Actualizar producto",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"precioMayoreo\": 295.0,\n  \"stock\": 100\n}"
+        },
+        "url": "{{baseUrl}}/api/productos/3"
+      }
+    },
+    {
+      "name": "DELETE - Eliminar producto",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/api/productos/3"
+      }
+    },
+    {
+      "name": "CREATE - Registrar pedido",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"clienteId\": \"CLI-MAY-042\",\n  \"items\": [\n    { \"productoId\": 1, \"cantidad\": 5 },\n    { \"productoId\": 2, \"cantidad\": 2 }\n  ]\n}"
+        },
+        "url": "{{baseUrl}}/api/pedidos"
+      }
+    }
+  ]
+}
