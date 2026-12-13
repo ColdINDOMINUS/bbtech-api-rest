@@ -1,38 +1,65 @@
 {
   "info": {
+    "_postman_id": "384fa59f-3094-4ca4-b829-d59ff6833373",
     "name": "BBTECH - API REST CRUD",
-    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60850124",
+    "_collection_link": "https://go.postman.co/collection/60850124-384fa59f-3094-4ca4-b829-d59ff6833373?source=collection_link"
   },
-  "variable": [
-    {
-      "key": "baseUrl",
-      "value": "http://localhost:3000"
-    }
-  ],
   "item": [
     {
       "name": "Healthcheck",
       "request": {
         "method": "GET",
         "header": [],
-        "url": "{{baseUrl}}/"
-      }
+        "url": {
+          "raw": "{{baseUrl}}/",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            ""
+          ]
+        }
+      },
+      "response": []
     },
     {
       "name": "READ - Listar productos",
       "request": {
         "method": "GET",
         "header": [],
-        "url": "{{baseUrl}}/api/productos"
-      }
+        "url": {
+          "raw": "{{baseUrl}}/api/productos",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "productos"
+          ]
+        }
+      },
+      "response": []
     },
     {
       "name": "READ - Producto por ID",
       "request": {
         "method": "GET",
         "header": [],
-        "url": "{{baseUrl}}/api/productos/1"
-      }
+        "url": {
+          "raw": "{{baseUrl}}/api/productos/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "productos",
+            "1"
+          ]
+        }
+      },
+      "response": []
     },
     {
       "name": "CREATE - Nuevo producto",
@@ -48,8 +75,18 @@
           "mode": "raw",
           "raw": "{\n  \"sku\": \"ABB-REF-010\",\n  \"nombre\": \"Refresco Cola 600ml (Caja 24 pzas)\",\n  \"categoria\": \"Bebidas\",\n  \"presentacion\": \"Caja\",\n  \"precioMayoreo\": 288.0,\n  \"stock\": 120\n}"
         },
-        "url": "{{baseUrl}}/api/productos"
-      }
+        "url": {
+          "raw": "{{baseUrl}}/api/productos",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "productos"
+          ]
+        }
+      },
+      "response": []
     },
     {
       "name": "UPDATE - Actualizar producto",
@@ -65,16 +102,38 @@
           "mode": "raw",
           "raw": "{\n  \"precioMayoreo\": 295.0,\n  \"stock\": 100\n}"
         },
-        "url": "{{baseUrl}}/api/productos/3"
-      }
+        "url": {
+          "raw": "{{baseUrl}}/api/productos/3",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "productos",
+            "3"
+          ]
+        }
+      },
+      "response": []
     },
     {
       "name": "DELETE - Eliminar producto",
       "request": {
         "method": "DELETE",
         "header": [],
-        "url": "{{baseUrl}}/api/productos/3"
-      }
+        "url": {
+          "raw": "{{baseUrl}}/api/productos/3",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "productos",
+            "3"
+          ]
+        }
+      },
+      "response": []
     },
     {
       "name": "CREATE - Registrar pedido",
@@ -90,9 +149,57 @@
           "mode": "raw",
           "raw": "{\n  \"clienteId\": \"CLI-MAY-042\",\n  \"items\": [\n    { \"productoId\": 1, \"cantidad\": 5 },\n    { \"productoId\": 2, \"cantidad\": 2 }\n  ]\n}"
         },
-        "url": "{{baseUrl}}/api/pedidos"
-      }
+        "url": {
+          "raw": "{{baseUrl}}/api/pedidos",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "pedidos"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Error - 404 Not Found (Recurso inexistente)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Error - 400  Bad Request (Datos incompletos o inválidos)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Error - 409 Conflict (Regla de negocio / Stock insuficiente)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
     }
   ]
 }
-
